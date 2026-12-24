@@ -14,6 +14,8 @@ Status is **Accepted**, **Proposed** (awaiting Sehaj's approval), **Open** or **
 | D-008 | Cartesia for text to speech | Accepted |
 | D-009 | Push-to-talk rather than a live voice call | Accepted |
 | D-010 | Demo from the laptop | Accepted |
+| D-011 | Structured retrieval plus tag ranking, not vector RAG | Accepted |
+| D-012 | Drawn illustrations instead of photos | Accepted |
 
 ## D-001: Scope
 **Decision:** Build the buyer's side: plain-language search, follow-up refinements, comparison tables, and questions about the homes shown.
@@ -77,3 +79,14 @@ Status is **Accepted**, **Proposed** (awaiting Sehaj's approval), **Open** or **
 ## D-010: Demo from the laptop
 **Why:** No deployment problems just before the call, and microphone access works on localhost.
 **Later:** Deploy to Vercel with the keys as environment variables.
+
+## D-011: Structured retrieval plus tag ranking, not vector RAG
+**Decision:** Groq turns the message into must-haves and preferences. Code filters on the must-haves, then ranks by preference tags. Groq answers questions using only the homes on screen.
+**Why:** Price, area and bedrooms need exact comparison, which embeddings do poorly. With 24 listings, a vector index adds a service and delay for almost no gain. Groq already does the semantic step by mapping phrases such as "peaceful for my parents" to stored tags.
+**Rejected:** Pure vector RAG (would confuse "under 2 crore" with "under 3 crore"). Keyword search alone (misses meaning). Full hybrid retrieval now (not worth it at this size).
+**Trade-off:** Preferences outside the tag list are not ranked, so the reply should say so.
+**At scale:** Exact filters first, then keyword plus vector search over descriptions, merged and re-ranked.
+
+## D-012: Drawn illustrations instead of photos
+**Why:** The listings are samples. Real photos would suggest they are real homes, and would need usage rights.
+**Trade-off:** Less realistic. Real photos can be added with real listings.

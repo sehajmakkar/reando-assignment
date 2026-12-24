@@ -1,0 +1,825 @@
+[
+ {
+  "id": "S01",
+  "title": "Sea-view 1 BHK",
+  "locality": "Bandra West",
+  "city": "Mumbai",
+  "price": 19500000,
+  "areaSqft": 400,
+  "bedrooms": 1,
+  "bathrooms": 1,
+  "largestBathroomSqft": 48,
+  "balconies": 1,
+  "view": "sea",
+  "floor": 9,
+  "totalFloors": 14,
+  "furnishing": "Semi-furnished",
+  "parking": 0,
+  "ageYears": 8,
+  "amenities": [
+   "Lift",
+   "Security",
+   "Power backup"
+  ],
+  "tags": [
+   "sea-breeze",
+   "nightlife",
+   "compact"
+  ],
+  "nearby": [
+   "Bandstand Promenade 0.6 km",
+   "Lilavati Hospital 1.2 km"
+  ],
+  "areaType": "carpet",
+  "source": "sample"
+ },
+ {
+  "id": "S02",
+  "title": "Compact 1 BHK by the promenade",
+  "locality": "Worli",
+  "city": "Mumbai",
+  "price": 23800000,
+  "areaSqft": 420,
+  "bedrooms": 1,
+  "bathrooms": 1,
+  "largestBathroomSqft": 42,
+  "balconies": 1,
+  "view": "sea",
+  "floor": 17,
+  "totalFloors": 32,
+  "furnishing": "Furnished",
+  "parking": 1,
+  "ageYears": 5,
+  "amenities": [
+   "Lift",
+   "Gym",
+   "Security",
+   "Power backup"
+  ],
+  "tags": [
+   "sea-breeze",
+   "office-commute",
+   "luxury"
+  ],
+  "nearby": [
+   "Worli Sea Face 0.3 km",
+   "Lower Parel offices 2.5 km"
+  ],
+  "areaType": "carpet",
+  "source": "sample"
+ },
+ {
+  "id": "S03",
+  "title": "1 BHK near the beach",
+  "locality": "Versova",
+  "city": "Mumbai",
+  "price": 14800000,
+  "areaSqft": 410,
+  "bedrooms": 1,
+  "bathrooms": 1,
+  "largestBathroomSqft": 38,
+  "balconies": 1,
+  "view": "sea",
+  "floor": 6,
+  "totalFloors": 7,
+  "furnishing": "Unfurnished",
+  "parking": 0,
+  "ageYears": 22,
+  "amenities": [
+   "Lift",
+   "Security"
+  ],
+  "tags": [
+   "sea-breeze",
+   "quiet",
+   "value"
+  ],
+  "nearby": [
+   "Versova Beach 0.2 km",
+   "Versova Metro 1.4 km"
+  ],
+  "areaType": "carpet",
+  "source": "sample"
+ },
+ {
+  "id": "S04",
+  "title": "Heritage 1 RK",
+  "locality": "Colaba",
+  "city": "Mumbai",
+  "price": 17800000,
+  "areaSqft": 360,
+  "bedrooms": 1,
+  "bathrooms": 1,
+  "largestBathroomSqft": null,
+  "balconies": 0,
+  "view": "sea",
+  "floor": 3,
+  "totalFloors": 5,
+  "furnishing": "Semi-furnished",
+  "parking": 0,
+  "ageYears": 60,
+  "amenities": [
+   "Security"
+  ],
+  "tags": [
+   "heritage",
+   "compact",
+   "walkable"
+  ],
+  "nearby": [
+   "Gateway of India 0.7 km",
+   "Colaba Causeway 0.4 km"
+  ],
+  "areaType": "carpet",
+  "source": "sample"
+ },
+ {
+  "id": "S05",
+  "title": "Corner 1 BHK with two balconies",
+  "locality": "Mahim",
+  "city": "Mumbai",
+  "price": 18900000,
+  "areaSqft": 445,
+  "bedrooms": 1,
+  "bathrooms": 2,
+  "largestBathroomSqft": 40,
+  "balconies": 2,
+  "view": "sea",
+  "floor": 11,
+  "totalFloors": 19,
+  "furnishing": "Semi-furnished",
+  "parking": 1,
+  "ageYears": 6,
+  "amenities": [
+   "Lift",
+   "Gym",
+   "Security"
+  ],
+  "tags": [
+   "sea-breeze",
+   "office-commute"
+  ],
+  "nearby": [
+   "Mahim Junction 0.8 km",
+   "Hinduja Hospital 1 km"
+  ],
+  "areaType": "carpet",
+  "source": "sample"
+ },
+ {
+  "id": "S06",
+  "title": "Sea-facing 3 BHK",
+  "locality": "Worli",
+  "city": "Mumbai",
+  "price": 89000000,
+  "areaSqft": 1350,
+  "bedrooms": 3,
+  "bathrooms": 3,
+  "largestBathroomSqft": 85,
+  "balconies": 2,
+  "view": "sea",
+  "floor": 28,
+  "totalFloors": 45,
+  "furnishing": "Furnished",
+  "parking": 2,
+  "ageYears": 3,
+  "amenities": [
+   "Lift",
+   "Gym",
+   "Pool",
+   "Clubhouse",
+   "Security",
+   "Power backup"
+  ],
+  "tags": [
+   "luxury",
+   "family",
+   "sea-breeze"
+  ],
+  "nearby": [
+   "Worli Sea Face 0.4 km",
+   "Podar Hospital 1.5 km"
+  ],
+  "areaType": "carpet",
+  "source": "sample"
+ },
+ {
+  "id": "S07",
+  "title": "Family 2 BHK",
+  "locality": "Juhu",
+  "city": "Mumbai",
+  "price": 46500000,
+  "areaSqft": 820,
+  "bedrooms": 2,
+  "bathrooms": 2,
+  "largestBathroomSqft": 62,
+  "balconies": 1,
+  "view": "sea",
+  "floor": 5,
+  "totalFloors": 8,
+  "furnishing": "Semi-furnished",
+  "parking": 1,
+  "ageYears": 15,
+  "amenities": [
+   "Lift",
+   "Garden",
+   "Security"
+  ],
+  "tags": [
+   "family",
+   "quiet",
+   "sea-breeze"
+  ],
+  "nearby": [
+   "Juhu Beach 0.5 km",
+   "Jamnabai Narsee School 1.3 km"
+  ],
+  "areaType": "carpet",
+  "source": "sample"
+ },
+ {
+  "id": "S08",
+  "title": "Lake-view 2 BHK",
+  "locality": "Powai",
+  "city": "Mumbai",
+  "price": 26500000,
+  "areaSqft": 780,
+  "bedrooms": 2,
+  "bathrooms": 2,
+  "largestBathroomSqft": 55,
+  "balconies": 1,
+  "view": "lake",
+  "floor": 14,
+  "totalFloors": 24,
+  "furnishing": "Semi-furnished",
+  "parking": 1,
+  "ageYears": 9,
+  "amenities": [
+   "Lift",
+   "Gym",
+   "Pool",
+   "Garden",
+   "Security"
+  ],
+  "tags": [
+   "family",
+   "office-commute",
+   "green"
+  ],
+  "nearby": [
+   "Powai Lake 0.6 km",
+   "Hiranandani Hospital 0.9 km"
+  ],
+  "areaType": "carpet",
+  "source": "sample"
+ },
+ {
+  "id": "S09",
+  "title": "Metro-side 1 BHK",
+  "locality": "Andheri West",
+  "city": "Mumbai",
+  "price": 12800000,
+  "areaSqft": 430,
+  "bedrooms": 1,
+  "bathrooms": 1,
+  "largestBathroomSqft": 36,
+  "balconies": 1,
+  "view": "city",
+  "floor": 8,
+  "totalFloors": 16,
+  "furnishing": "Unfurnished",
+  "parking": 0,
+  "ageYears": 11,
+  "amenities": [
+   "Lift",
+   "Security"
+  ],
+  "tags": [
+   "office-commute",
+   "value",
+   "walkable"
+  ],
+  "nearby": [
+   "DN Nagar Metro 0.4 km",
+   "Kokilaben Hospital 1.6 km"
+  ],
+  "areaType": "carpet",
+  "source": "sample"
+ },
+ {
+  "id": "S10",
+  "title": "2 BHK for growing families",
+  "locality": "Borivali West",
+  "city": "Mumbai",
+  "price": 17200000,
+  "areaSqft": 690,
+  "bedrooms": 2,
+  "bathrooms": 2,
+  "largestBathroomSqft": 46,
+  "balconies": 1,
+  "view": "garden",
+  "floor": 7,
+  "totalFloors": 18,
+  "furnishing": "Unfurnished",
+  "parking": 1,
+  "ageYears": 4,
+  "amenities": [
+   "Lift",
+   "Garden",
+   "Play area",
+   "Security"
+  ],
+  "tags": [
+   "family",
+   "quiet",
+   "green",
+   "value"
+  ],
+  "nearby": [
+   "Borivali Station 1.5 km",
+   "Don Bosco School 0.8 km"
+  ],
+  "areaType": "carpet",
+  "source": "sample"
+ },
+ {
+  "id": "S11",
+  "title": "2 BHK close to schools",
+  "locality": "Chembur",
+  "city": "Mumbai",
+  "price": 21000000,
+  "areaSqft": 720,
+  "bedrooms": 2,
+  "bathrooms": 2,
+  "largestBathroomSqft": 50,
+  "balconies": 2,
+  "view": "garden",
+  "floor": 10,
+  "totalFloors": 21,
+  "furnishing": "Semi-furnished",
+  "parking": 1,
+  "ageYears": 3,
+  "amenities": [
+   "Lift",
+   "Gym",
+   "Play area",
+   "Security"
+  ],
+  "tags": [
+   "family",
+   "green",
+   "senior-friendly"
+  ],
+  "nearby": [
+   "Chembur Station 1.2 km",
+   "Zen Hospital 0.7 km"
+  ],
+  "areaType": "carpet",
+  "source": "sample"
+ },
+ {
+  "id": "S12",
+  "title": "Studio with oversized bathroom",
+  "locality": "Andheri East",
+  "city": "Mumbai",
+  "price": 6800000,
+  "areaSqft": 210,
+  "bedrooms": 0,
+  "bathrooms": 1,
+  "largestBathroomSqft": 58,
+  "balconies": 0,
+  "view": "city",
+  "floor": 4,
+  "totalFloors": 12,
+  "furnishing": "Furnished",
+  "parking": 0,
+  "ageYears": 6,
+  "amenities": [
+   "Lift",
+   "Security"
+  ],
+  "tags": [
+   "compact",
+   "office-commute",
+   "value"
+  ],
+  "nearby": [
+   "Marol Naka Metro 0.5 km",
+   "SEEPZ 1.8 km"
+  ],
+  "areaType": "carpet",
+  "source": "sample"
+ },
+ {
+  "id": "S13",
+  "title": "Micro studio",
+  "locality": "Malad West",
+  "city": "Mumbai",
+  "price": 4900000,
+  "areaSqft": 195,
+  "bedrooms": 0,
+  "bathrooms": 1,
+  "largestBathroomSqft": 30,
+  "balconies": 0,
+  "view": "city",
+  "floor": 2,
+  "totalFloors": 7,
+  "furnishing": "Unfurnished",
+  "parking": 0,
+  "ageYears": 18,
+  "amenities": [
+   "Security"
+  ],
+  "tags": [
+   "compact",
+   "value"
+  ],
+  "nearby": [
+   "Malad Station 0.9 km",
+   "Mindspace 1.7 km"
+  ],
+  "areaType": "carpet",
+  "source": "sample"
+ },
+ {
+  "id": "S14",
+  "title": "Studio with balcony",
+  "locality": "Goregaon East",
+  "city": "Mumbai",
+  "price": 7900000,
+  "areaSqft": 235,
+  "bedrooms": 0,
+  "bathrooms": 1,
+  "largestBathroomSqft": 44,
+  "balconies": 1,
+  "view": "garden",
+  "floor": 12,
+  "totalFloors": 22,
+  "furnishing": "Semi-furnished",
+  "parking": 0,
+  "ageYears": 2,
+  "amenities": [
+   "Lift",
+   "Gym",
+   "Security"
+  ],
+  "tags": [
+   "compact",
+   "green",
+   "office-commute"
+  ],
+  "nearby": [
+   "Oberoi Mall 0.8 km",
+   "NESCO 1.5 km"
+  ],
+  "areaType": "carpet",
+  "source": "sample"
+ },
+ {
+  "id": "S15",
+  "title": "Skyline 2 BHK",
+  "locality": "Lower Parel",
+  "city": "Mumbai",
+  "price": 42000000,
+  "areaSqft": 760,
+  "bedrooms": 2,
+  "bathrooms": 2,
+  "largestBathroomSqft": 58,
+  "balconies": 1,
+  "view": "city",
+  "floor": 31,
+  "totalFloors": 48,
+  "furnishing": "Furnished",
+  "parking": 2,
+  "ageYears": 4,
+  "amenities": [
+   "Lift",
+   "Gym",
+   "Pool",
+   "Clubhouse",
+   "Security",
+   "Power backup"
+  ],
+  "tags": [
+   "luxury",
+   "office-commute",
+   "nightlife"
+  ],
+  "nearby": [
+   "Phoenix Palladium 0.6 km",
+   "Lower Parel Station 0.7 km"
+  ],
+  "areaType": "carpet",
+  "source": "sample"
+ },
+ {
+  "id": "S16",
+  "title": "Quiet 3 BHK near Shivaji Park",
+  "locality": "Dadar West",
+  "city": "Mumbai",
+  "price": 54500000,
+  "areaSqft": 1080,
+  "bedrooms": 3,
+  "bathrooms": 3,
+  "largestBathroomSqft": 60,
+  "balconies": 2,
+  "view": "garden",
+  "floor": 4,
+  "totalFloors": 7,
+  "furnishing": "Semi-furnished",
+  "parking": 1,
+  "ageYears": 20,
+  "amenities": [
+   "Lift",
+   "Security"
+  ],
+  "tags": [
+   "family",
+   "quiet",
+   "senior-friendly",
+   "walkable"
+  ],
+  "nearby": [
+   "Shivaji Park 0.3 km",
+   "Dadar Station 1.1 km"
+  ],
+  "areaType": "carpet",
+  "source": "sample"
+ },
+ {
+  "id": "S17",
+  "title": "Budget 1 BHK",
+  "locality": "Mira Road East",
+  "city": "Mumbai",
+  "price": 5800000,
+  "areaSqft": 405,
+  "bedrooms": 1,
+  "bathrooms": 1,
+  "largestBathroomSqft": 34,
+  "balconies": 1,
+  "view": "city",
+  "floor": 5,
+  "totalFloors": 14,
+  "furnishing": "Unfurnished",
+  "parking": 0,
+  "ageYears": 7,
+  "amenities": [
+   "Lift",
+   "Security"
+  ],
+  "tags": [
+   "value",
+   "family"
+  ],
+  "nearby": [
+   "Mira Road Station 1.3 km",
+   "Wockhardt Hospital 1 km"
+  ],
+  "areaType": "carpet",
+  "source": "sample"
+ },
+ {
+  "id": "S18",
+  "title": "Garden-view 2 BHK",
+  "locality": "Vashi",
+  "city": "Navi Mumbai",
+  "price": 15800000,
+  "areaSqft": 740,
+  "bedrooms": 2,
+  "bathrooms": 2,
+  "largestBathroomSqft": 48,
+  "balconies": 1,
+  "view": "garden",
+  "floor": 13,
+  "totalFloors": 20,
+  "furnishing": "Semi-furnished",
+  "parking": 1,
+  "ageYears": 8,
+  "amenities": [
+   "Lift",
+   "Garden",
+   "Security"
+  ],
+  "tags": [
+   "family",
+   "quiet",
+   "value"
+  ],
+  "nearby": [
+   "Vashi Station 1.2 km",
+   "Inorbit Mall 1 km"
+  ],
+  "areaType": "carpet",
+  "source": "sample"
+ },
+ {
+  "id": "S19",
+  "title": "Hill-view 3 BHK",
+  "locality": "Ghodbunder Road",
+  "city": "Thane",
+  "price": 18500000,
+  "areaSqft": 960,
+  "bedrooms": 3,
+  "bathrooms": 3,
+  "largestBathroomSqft": 56,
+  "balconies": 2,
+  "view": "garden",
+  "floor": 19,
+  "totalFloors": 30,
+  "furnishing": "Unfurnished",
+  "parking": 1,
+  "ageYears": 2,
+  "amenities": [
+   "Lift",
+   "Gym",
+   "Pool",
+   "Play area",
+   "Clubhouse",
+   "Security"
+  ],
+  "tags": [
+   "family",
+   "green",
+   "quiet"
+  ],
+  "nearby": [
+   "Yeoor Hills 2 km",
+   "Hiranandani School 1.1 km"
+  ],
+  "areaType": "carpet",
+  "source": "sample"
+ },
+ {
+  "id": "S20",
+  "title": "2 BHK near IT park",
+  "locality": "Hinjewadi",
+  "city": "Pune",
+  "price": 8200000,
+  "areaSqft": 710,
+  "bedrooms": 2,
+  "bathrooms": 2,
+  "largestBathroomSqft": 45,
+  "balconies": 1,
+  "view": "city",
+  "floor": 9,
+  "totalFloors": 22,
+  "furnishing": "Semi-furnished",
+  "parking": 1,
+  "ageYears": 3,
+  "amenities": [
+   "Lift",
+   "Gym",
+   "Pool",
+   "Security"
+  ],
+  "tags": [
+   "office-commute",
+   "value"
+  ],
+  "nearby": [
+   "Rajiv Gandhi Infotech Park 1 km",
+   "Ruby Hall Clinic 2 km"
+  ],
+  "areaType": "carpet",
+  "source": "sample"
+ },
+ {
+  "id": "S21",
+  "title": "Garden 3 BHK",
+  "locality": "Koregaon Park",
+  "city": "Pune",
+  "price": 29500000,
+  "areaSqft": 1420,
+  "bedrooms": 3,
+  "bathrooms": 3,
+  "largestBathroomSqft": 72,
+  "balconies": 2,
+  "view": "garden",
+  "floor": 3,
+  "totalFloors": 6,
+  "furnishing": "Furnished",
+  "parking": 2,
+  "ageYears": 12,
+  "amenities": [
+   "Lift",
+   "Garden",
+   "Security",
+   "Power backup"
+  ],
+  "tags": [
+   "luxury",
+   "quiet",
+   "green",
+   "family"
+  ],
+  "nearby": [
+   "Osho Garden 0.6 km",
+   "Jehangir Hospital 2.4 km"
+  ],
+  "areaType": "carpet",
+  "source": "sample"
+ },
+ {
+  "id": "S22",
+  "title": "Tech-corridor 2 BHK",
+  "locality": "Whitefield",
+  "city": "Bengaluru",
+  "price": 11800000,
+  "areaSqft": 890,
+  "bedrooms": 2,
+  "bathrooms": 2,
+  "largestBathroomSqft": 52,
+  "balconies": 1,
+  "view": "city",
+  "floor": 11,
+  "totalFloors": 18,
+  "furnishing": "Semi-furnished",
+  "parking": 1,
+  "ageYears": 5,
+  "amenities": [
+   "Lift",
+   "Gym",
+   "Pool",
+   "Clubhouse",
+   "Security"
+  ],
+  "tags": [
+   "office-commute",
+   "family"
+  ],
+  "nearby": [
+   "ITPL 1.6 km",
+   "Kadugodi Metro 1.2 km"
+  ],
+  "areaType": "carpet",
+  "source": "sample"
+ },
+ {
+  "id": "S23",
+  "title": "Builder floor 3 BHK",
+  "locality": "Greater Kailash",
+  "city": "New Delhi",
+  "price": 48000000,
+  "areaSqft": 1300,
+  "bedrooms": 3,
+  "bathrooms": 3,
+  "largestBathroomSqft": 68,
+  "balconies": 2,
+  "view": "garden",
+  "floor": 2,
+  "totalFloors": 4,
+  "furnishing": "Semi-furnished",
+  "parking": 1,
+  "ageYears": 7,
+  "amenities": [
+   "Lift",
+   "Security",
+   "Power backup"
+  ],
+  "tags": [
+   "family",
+   "quiet",
+   "luxury"
+  ],
+  "nearby": [
+   "M Block Market 0.5 km",
+   "Greater Kailash Metro 0.9 km"
+  ],
+  "areaType": "carpet",
+  "source": "sample"
+ },
+ {
+  "id": "S24",
+  "title": "Budget 2 BHK",
+  "locality": "Dwarka",
+  "city": "New Delhi",
+  "price": 12500000,
+  "areaSqft": 800,
+  "bedrooms": 2,
+  "bathrooms": 2,
+  "largestBathroomSqft": 44,
+  "balconies": 1,
+  "view": "garden",
+  "floor": 6,
+  "totalFloors": 9,
+  "furnishing": "Unfurnished",
+  "parking": 1,
+  "ageYears": 14,
+  "amenities": [
+   "Lift",
+   "Garden",
+   "Security"
+  ],
+  "tags": [
+   "value",
+   "family",
+   "green"
+  ],
+  "nearby": [
+   "Dwarka Sector 10 Metro 0.7 km",
+   "Manipal Hospital 2 km"
+  ],
+  "areaType": "carpet",
+  "source": "sample"
+ }
+]

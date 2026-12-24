@@ -17,7 +17,7 @@
 ### C-003: Sarvam rejected the API key (24 Dec 2026)
 **What happened:** The first live test returned 403 `invalid_api_key_error`. Groq and Cartesia both returned 200.
 **Response:** Voice input waits for a working key. Text chat does not depend on it.
-**Status:** Open.
+**Status:** Resolved. A corrected key transcribed a test clip successfully.
 
 ## Expected
 

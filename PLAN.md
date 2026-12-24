@@ -1,7 +1,7 @@
 # Plan
 
 **Goal:** a working demo by 4:20 pm on 24 Dec 2026.
-**Status:** Phase 1 in progress.
+**Status:** Phase 1 complete. Next: Phase 2.
 
 ## How it works
 ```
@@ -21,16 +21,16 @@ Speaker <- /api/speak (Cartesia) <- short summary
 - [x] Choose the listings source: labelled sample data (D-003)
 - [x] Groq key works
 - [x] Cartesia key works
-- [ ] Sarvam key works (C-003)
+- [x] Sarvam key works (C-003)
 - [x] Sehaj approves this plan
 
-**Done when:** all boxes are ticked. The Sarvam key only blocks Phase 3.
+**Done when:** all boxes are ticked.
 
 ## Phase 1: Foundation (about 4 min)
-- [ ] Create the Next.js app
-- [ ] Define the listing format: price, area and type, bedrooms, bathrooms, balconies, view, locality, amenities, images, source
-- [ ] Add 20 to 30 listings, mostly Mumbai
-- [ ] Listings page with property cards
+- [x] Create the Next.js app
+- [x] Define the listing format: price, area and type, bedrooms, bathrooms, balconies, view, locality, amenities, images, source
+- [x] Add 24 sample listings, 17 in Mumbai
+- [x] Listings page with property cards
 
 **Done when:** the page shows every listing on localhost.
 

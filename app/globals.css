@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --color-canvas: #f4f6f4;
+  --color-surface: #ffffff;
+  --color-ink: #1c2825;
+  --color-muted: #5a6864;
+  --color-line: #d8dfdb;
+  --color-accent: #1f6f82;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
