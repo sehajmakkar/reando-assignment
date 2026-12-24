@@ -39,6 +39,7 @@ Update these in the same change as the code. Never delete a decision: mark it `S
 - Claude never co-authors: no `Co-Authored-By` line, no "Generated with" line, no mention of Claude or AI as an author in commits or pull requests.
 
 ## Commands
-Available once Phase 1 is complete:
 - `npm run dev`: run at http://localhost:3000
 - `npm run build`: production build and type check
+- `npm test`: search rules, free and instant. Run after every change
+- `npm run test:ai`: reviewer questions through Groq, with the app running. Run after changing the prompt; it uses the daily quota

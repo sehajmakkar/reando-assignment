@@ -22,6 +22,9 @@ Status is **Accepted**, **Proposed** (awaiting Sehaj's approval), **Open** or **
 | D-016 | Production search: hybrid retrieval with exact filters first | Proposed |
 | D-017 | Deploy to Vercel | Accepted |
 | D-018 | Two ways to finish speaking: edit first, or send now | Accepted |
+| D-019 | Two test suites: free rules, and real AI questions | Accepted |
+| D-020 | Filters accept several values and exclusions | Accepted |
+| D-021 | Check the AI's reading in code | Accepted |
 
 ## D-001: Scope
 **Decision:** Build the buyer's side: plain-language search, follow-up refinements, comparison tables, and questions about the homes shown.
@@ -129,3 +132,19 @@ Status is **Accepted**, **Proposed** (awaiting Sehaj's approval), **Open** or **
 **Decision:** While listening, "Stop and edit" puts the words in the input box and "Send now" asks straight away. Replies are read aloud for both, because the question was spoken. Typed questions stay silent.
 **Why:** Requested by Sehaj. Editing lets a buyer fix a misheard name before using an AI request; sending is faster when the preview looks right.
 **Detail:** Reaching the 25-second limit counts as "edit", so nothing is sent without a tap.
+
+## D-019: Two test suites
+**Decision:** `npm test` checks the search rules without the AI. `npm run test:ai` sends questions a reviewer might ask through the real chat route.
+**Why:** The rules are exact, so they can be tested for free on every change. The AI's reading of a sentence can only be tested by asking it.
+**Trade-off:** The AI suite uses one Groq request per question, about a quarter of one model's daily limit, and takes a few minutes. Run it after changing the prompt, not on every change.
+
+## D-020: Filters accept several values and exclusions
+**Decision:** Cities, areas and BHK are lists. Added: areas to avoid, around a price, floor, building age, and near a metro, station, hospital, school, beach, office, shopping or park.
+**Why:** "2 or 3 BHK", "Bandra or Worli" and "not in Worli" are ordinary requests that single values could not express.
+**Trade-off:** A slightly longer prompt, so slightly fewer messages a minute on the free tier.
+
+## D-021: Check the AI's reading in code
+**Decision:** After Groq reads a message, code confirms that named places were kept, that "around" and "budget" were not mixed up, and that something was understood.
+**Why:** A dropped filter looks like a correct answer, so the buyer would not know. Prompt changes alone did not stop it.
+**Rejected:** Asking a second model to check every message (doubles the requests).
+**Trade-off:** Only places, rough budgets and completely empty readings are checked, not every filter.

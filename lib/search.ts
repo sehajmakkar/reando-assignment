@@ -4,24 +4,46 @@ export const TAGS = [...new Set(listings.flatMap((l) => l.tags))].sort();
 export const AMENITIES = [...new Set(listings.flatMap((l) => l.amenities))].sort();
 export const CITIES = [...new Set(listings.map((l) => l.city))];
 
+/** What counts as each kind of place in a listing's "nearby" text. */
+const PLACES = {
+  metro: /metro/i,
+  "railway station": /station/i,
+  hospital: /hospital|clinic/i,
+  school: /school/i,
+  beach: /beach|sea face|promenade/i,
+  office: /offices|infotech|seepz|mindspace|nesco|itpl/i,
+  shopping: /mall|palladium|market|causeway/i,
+  park: /shivaji park|garden|hills/i,
+};
+export type Place = keyof typeof PLACES;
+export const PLACE_NAMES = Object.keys(PLACES) as Place[];
+
 export type Filters = {
-  city: string | null;
-  locality: string | null;
+  /** Any of these. Empty means anywhere. */
+  cities: string[];
+  localities: string[];
+  excludeLocalities: string[];
   minPrice: number | null;
   maxPrice: number | null;
+  approxPrice: number | null;
   approxArea: number | null;
   minArea: number | null;
   maxArea: number | null;
-  bedrooms: number | null;
+  /** Any of these, so "2 or 3 BHK" is [2, 3]. */
+  bedrooms: number[];
   minBathrooms: number | null;
   minBalconies: number | null;
   minParking: number | null;
+  minFloor: number | null;
+  maxFloor: number | null;
+  maxAge: number | null;
   view: View | null;
   furnishing: "Furnished" | "Semi-furnished" | "Unfurnished" | null;
   amenities: string[];
+  near: Place[];
   preferences: string[];
   largeBathrooms: boolean;
-  sort: "price_low" | "price_high" | "area_high" | null;
+  sort: "price_low" | "price_high" | "area_high" | "price_per_sqft" | null;
 };
 
 export type Match = { listing: Listing; misses: string[] };
@@ -31,7 +53,14 @@ const DEFAULT_SHOWN = 4;
 /** Homes on screen are sent to the model, so this also protects the token limit. */
 export const MAX_SHOWN = 12;
 /** A single figure such as "400 sq ft" is read as roughly this much either way. */
-const AREA_TOLERANCE = 0.15;
+const TOLERANCE = 0.15;
+
+const SORT_TEXT = {
+  price_low: "Cheapest first",
+  price_high: "Most expensive first",
+  area_high: "Largest first",
+  price_per_sqft: "Lowest price per sq ft first",
+};
 
 const sqft = (n: number) => `${n.toLocaleString("en-IN")} sq ft`;
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
@@ -46,28 +75,44 @@ function knownCity(city: string) {
   return CITIES.find((x) => x.toLowerCase() === (alias[c] ?? c));
 }
 
+/** Exact limits win over an approximate figure. */
+function range(min: number | null, max: number | null, approx: number | null) {
+  if (min !== null || max !== null || !approx) return [min, max];
+  return [approx * (1 - TOLERANCE), approx * (1 + TOLERANCE)];
+}
+
 /** Each unmet requirement, with a penalty used to rank the closest homes. */
 function unmet(l: Listing, f: Filters) {
   const out: { text: string; penalty: number }[] = [];
   const miss = (text: string, penalty: number) => out.push({ text, penalty });
 
-  if (f.city && l.city !== knownCity(f.city)) miss(`In ${l.city}`, 10);
-  if (f.locality && !sameText(l.locality, f.locality)) miss(`In ${l.locality}, not ${f.locality}`, 1.5);
-  if (f.maxPrice !== null && l.price > f.maxPrice)
-    miss(`${formatPrice(l.price - f.maxPrice)} over budget`, 1 + (4 * (l.price - f.maxPrice)) / f.maxPrice);
-  if (f.minPrice !== null && l.price < f.minPrice) miss(`Below ${formatPrice(f.minPrice)}`, 1);
+  if (f.cities.length && !f.cities.some((c) => l.city === knownCity(c))) miss(`In ${l.city}`, 10);
+  if (f.localities.length && !f.localities.some((x) => sameText(l.locality, x)))
+    miss(`In ${l.locality}, not ${f.localities.join(" or ")}`, 1.5);
+  if (f.excludeLocalities.some((x) => sameText(l.locality, x))) miss(`In ${l.locality}, which you ruled out`, 20);
 
-  const min = f.minArea ?? (f.approxArea ? f.approxArea * (1 - AREA_TOLERANCE) : null);
-  const max = f.maxArea ?? (f.approxArea ? f.approxArea * (1 + AREA_TOLERANCE) : null);
+  const [minPrice, maxPrice] = range(f.minPrice, f.maxPrice, f.approxPrice);
+  if (maxPrice !== null && l.price > maxPrice)
+    miss(`${formatPrice(l.price - maxPrice)} over budget`, 1 + (4 * (l.price - maxPrice)) / maxPrice);
+  if (minPrice !== null && l.price < minPrice) miss(`Below ${formatPrice(minPrice)}`, 1);
+
+  const [min, max] = range(f.minArea, f.maxArea, f.approxArea);
   if (min !== null && l.areaSqft < min) miss(`Smaller: ${sqft(l.areaSqft)}`, 1 + (4 * (min - l.areaSqft)) / min);
   if (max !== null && l.areaSqft > max) miss(`Larger: ${sqft(l.areaSqft)}`, 1 + (4 * (l.areaSqft - max)) / max);
 
-  if (f.bedrooms !== null && l.bedrooms !== f.bedrooms)
-    miss(`${formatBedrooms(l.bedrooms)}, not ${formatBedrooms(f.bedrooms)}`, 2 * Math.abs(l.bedrooms - f.bedrooms));
+  if (f.bedrooms.length && !f.bedrooms.includes(l.bedrooms))
+    miss(
+      `${formatBedrooms(l.bedrooms)}, not ${f.bedrooms.map(formatBedrooms).join(" or ")}`,
+      2 * Math.min(...f.bedrooms.map((b) => Math.abs(l.bedrooms - b))),
+    );
   if (f.minBathrooms !== null && l.bathrooms < f.minBathrooms) miss(`Only ${plural(l.bathrooms, "bathroom")}`, 1);
   if (f.minBalconies !== null && l.balconies < f.minBalconies)
     miss(l.balconies ? `Only ${plural(l.balconies, "balcony").replace("balconys", "balconies")}` : "No balcony", 1.5);
   if (f.minParking !== null && l.parking < f.minParking) miss(l.parking ? `Only ${l.parking} parking` : "No parking", 1);
+  if (f.minFloor !== null && l.floor < f.minFloor) miss(`On floor ${l.floor}`, 1);
+  if (f.maxFloor !== null && l.floor > f.maxFloor) miss(`On floor ${l.floor}`, 1);
+  if (f.maxAge !== null && l.ageYears > f.maxAge) miss(`${plural(l.ageYears, "year")} old`, 1);
+  for (const p of f.near) if (!l.nearby.some((n) => PLACES[p].test(n))) miss(`No ${p} listed nearby`, 1);
   if (f.view && l.view !== f.view) miss(`${viewLabel[l.view]}, not ${viewLabel[f.view].toLowerCase()}`, 2);
   if (f.furnishing && l.furnishing !== f.furnishing) miss(l.furnishing, 0.7);
   for (const a of f.amenities) if (!l.amenities.includes(a)) miss(`No ${a.toLowerCase()}`, 0.7);
@@ -76,20 +121,26 @@ function unmet(l: Listing, f: Filters) {
 
 function describe(f: Filters) {
   const p: string[] = [];
-  if (f.bedrooms !== null) p.push(formatBedrooms(f.bedrooms));
+  if (f.bedrooms.length) p.push(f.bedrooms.map(formatBedrooms).join(" or "));
   if (f.approxArea) p.push(`about ${sqft(f.approxArea)}`);
   if (f.minArea) p.push(`at least ${sqft(f.minArea)}`);
   if (f.maxArea) p.push(`up to ${sqft(f.maxArea)}`);
   if (f.minPrice) p.push(`from ${formatPrice(f.minPrice)}`);
   if (f.maxPrice) p.push(`up to ${formatPrice(f.maxPrice)}`);
+  if (f.approxPrice && !f.minPrice && !f.maxPrice) p.push(`around ${formatPrice(f.approxPrice)}`);
   if (f.view) p.push(viewLabel[f.view].toLowerCase());
   if (f.minBalconies) p.push(f.minBalconies === 1 ? "balcony" : `${f.minBalconies}+ balconies`);
   if (f.minBathrooms) p.push(`${f.minBathrooms}+ bathrooms`);
   if (f.minParking) p.push("parking");
+  if (f.minFloor !== null) p.push(`floor ${f.minFloor} or higher`);
+  if (f.maxFloor !== null) p.push(`floor ${f.maxFloor} or lower`);
+  if (f.maxAge !== null) p.push(`up to ${plural(f.maxAge, "year")} old`);
   if (f.furnishing) p.push(f.furnishing.toLowerCase());
   p.push(...f.amenities.map((a) => a.toLowerCase()));
-  const place = [f.locality, f.city].filter(Boolean).join(", ");
+  if (f.near.length) p.push(`near a ${f.near.join(" and a ")}`);
+  const place = [f.localities.join(" or "), f.cities.map((c) => knownCity(c) ?? c).join(" or ")].filter(Boolean).join(", ");
   if (place) p.push(`in ${place}`);
+  if (f.excludeLocalities.length) p.push(`not in ${f.excludeLocalities.join(" or ")}`);
   return p.join(", ");
 }
 
@@ -101,8 +152,13 @@ export function uncovered(items: string[], f: Filters) {
 
 export function search(f: Filters, showCount: number | null = null): SearchResult {
   const limit = Math.min(Math.max(showCount ?? DEFAULT_SHOWN, 1), MAX_SHOWN);
-  if (f.city && !knownCity(f.city)) {
-    return { matches: [], total: 0, exact: false, text: `I have no homes in ${f.city}. I can search ${CITIES.join(", ")}.` };
+  const unknownCities = f.cities.filter((c) => !knownCity(c));
+  if (unknownCities.length && unknownCities.length === f.cities.length) {
+    return { matches: [], total: 0, exact: false, text: `I have no homes in ${unknownCities.join(" or ")}. I can search ${CITIES.join(", ")}.` };
+  }
+  if (unknownCities.length) {
+    const rest = search({ ...f, cities: f.cities.filter((c) => knownCity(c)) }, showCount);
+    return { ...rest, text: `I have no homes in ${unknownCities.join(" or ")}. ${rest.text}` };
   }
 
   const scored = listings.map((l) => {
@@ -121,6 +177,7 @@ export function search(f: Filters, showCount: number | null = null): SearchResul
     f.sort === "price_low" ? a.listing.price - b.listing.price
     : f.sort === "price_high" ? b.listing.price - a.listing.price
     : f.sort === "area_high" ? b.listing.areaSqft - a.listing.areaSqft
+    : f.sort === "price_per_sqft" ? a.listing.price / a.listing.areaSqft - b.listing.price / b.listing.areaSqft
     : b.preference - a.preference;
 
   const exact = scored.filter((s) => s.misses.length === 0).sort(bySort);
@@ -131,16 +188,18 @@ export function search(f: Filters, showCount: number | null = null): SearchResul
     const shown = exact.slice(0, limit);
     let text = `I found ${plural(exact.length, "home")}${wanted ? `: ${wanted}` : ""}.`;
     if (exact.length > shown.length) text += ` Here are the first ${shown.length}.${limit < MAX_SHOWN ? " Ask me to show all to see more." : ""}`;
+    if (f.sort && exact.length > 1) text += ` ${SORT_TEXT[f.sort]}.`;
     if (f.largeBathrooms) {
       const biggest = Math.max(...exact.map((s) => s.listing.largestBathroomSqft ?? 0));
       text += biggest ? ` Largest bathrooms first; the biggest is ${sqft(biggest)}.` : " Bathroom sizes are not listed.";
     }
-    if (f.preferences.length) text += ` Ranked by: ${f.preferences.join(", ").replaceAll("-", " ")}.`;
+    if (f.preferences.length && !f.sort) text += ` Ranked by: ${f.preferences.join(", ").replaceAll("-", " ")}.`;
     return { matches: shown.map(strip), total: exact.length, exact: true, text };
   }
 
   const close = scored
-    .filter((s) => !f.city || s.listing.city === knownCity(f.city))
+    .filter((s) => !f.cities.length || f.cities.some((c) => s.listing.city === knownCity(c)))
+    .filter((s) => !f.excludeLocalities.some((x) => sameText(s.listing.locality, x)))
     .sort((a, b) => a.penalty - b.penalty || b.preference - a.preference)
     .slice(0, 3);
   return {

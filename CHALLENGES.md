@@ -32,6 +32,27 @@
 **Response:** Tightened the prompt, and code now removes anything the filters already handle.
 **Status:** Resolved.
 
+### C-006: "Show me all 7" still showed 4 (24 Dec 2026)
+**Cause:** A limit of 4 was fixed in code, so the request had no effect.
+**Response:** The model now passes on how many homes the buyer wants, up to 12.
+**Status:** Resolved.
+
+### C-007: Reviewer questions found three misreadings (24 Dec 2026)
+| Question | What went wrong | Fix |
+|---|---|---|
+| "Compare homes in Juhu and Powai" | Asked the buyer to search first | Searches both areas, then compares |
+| "Budget 2.5 crore" | Read as around 2.5 crore, hiding cheaper homes | A budget is always a maximum |
+| "Forget that, show me 3 BHKs in Pune" | Kept the old budget | Code clears the old filters, so it does not depend on the model |
+
+**Status:** Resolved. Each one is now a test in `tests/reviewer.mjs`.
+
+### C-008: The AI sometimes drops part of a request (24 Dec 2026)
+**What happened:** "Above the 10th floor, less than 5 years old" returned all 24 homes, as if nothing had been asked. The same question worked in an earlier run.
+**Cause:** The smaller backup model, used when the main one is rate limited, returned no filters.
+**Response:** `lib/guard.ts` checks the reading in code. It puts back any area or city that was named but missed. If nothing was understood, the other model is tried, and then the buyer is asked to rephrase instead of being shown everything. The backup model also gets more reasoning effort.
+**Limit:** If the model drops only a floor or age limit but keeps other filters, code does not notice. The reply always repeats the filters it used, so the buyer can see what was applied.
+**Status:** Reduced, not eliminated. A paid Groq tier would keep traffic on the main model.
+
 ## Expected
 
 | Challenge | Planned handling |

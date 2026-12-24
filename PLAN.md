@@ -53,7 +53,7 @@ Speaker <- /api/speak (Cartesia) <- short summary
 **Done when:** a spoken question gives the right homes and a spoken reply.
 
 ## Phase 4: Test and rehearse (whatever remains)
-- [ ] Run every test question
+- [x] Run every test question, now automated with `npm test` and `npm run test:ai`
 - [ ] Test the mic during a video call
 - [ ] Record a backup video
 

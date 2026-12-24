@@ -1,10 +1,14 @@
 import type { ChatReply, ChatRequest } from "@/lib/chat";
 import { BusyError, interpret } from "@/lib/groq";
+import { isEmpty, localitiesIn, NO_FILTERS, restorePlaces, settleBudget, wantsEverything } from "@/lib/guard";
 import { formatBedrooms, formatPrice, listings, viewLabel, type Listing } from "@/lib/listings";
 import { compare, MAX_SHOWN, search, uncovered } from "@/lib/search";
 
 /** More columns than this do not fit in the chat. */
 const MAX_COMPARED = 4;
+
+/** "Forget that" must clear the old filters for certain, so it is not left to the model. */
+const STARTS_OVER = /\b(forget (that|this|it|everything|about)|start (over|again|fresh)|new search|reset|clear (all|the) filters?)\b/i;
 
 const byIds = (ids: unknown): Listing[] =>
   Array.isArray(ids) ? ids.slice(0, MAX_SHOWN).flatMap((id) => listings.find((l) => l.id === id) ?? []) : [];
@@ -27,8 +31,9 @@ export async function POST(request: Request) {
 
   const shown = byIds(body.context?.shownIds);
   const compared = byIds(body.context?.comparedIds);
-  const previous = body.context?.filters ?? null;
-  const history = Array.isArray(body.context?.history) ? body.context.history.slice(-4) : [];
+  const startsOver = STARTS_OVER.test(message);
+  const previous = startsOver ? null : (body.context?.filters ?? null);
+  const history = !startsOver && Array.isArray(body.context?.history) ? body.context.history.slice(-4) : [];
 
   const context = [
     `HOMES ON SCREEN\n${shown.length ? shown.map(factLine).join("\n") : "none"}`,
@@ -42,7 +47,19 @@ export async function POST(request: Request) {
     const keep = { shownIds: shown.map((l) => l.id), comparedIds: compared.map((l) => l.id), filters: previous };
     let reply: ChatReply;
 
-    if (result.intent === "search") {
+    // Naming a place that is not on screen means finding it first, then comparing.
+    const named = localitiesIn(message);
+    if (result.intent === "compare" && named.some((n) => !shown.some((l) => l.locality.includes(n)))) {
+      result.intent = "search";
+      result.compareResults = true;
+      result.filters = { ...NO_FILTERS, localities: named };
+    }
+    if (result.intent === "search") result.filters = settleBudget(message, restorePlaces(message, result.filters));
+
+    if (result.intent === "search" && isEmpty(result.filters) && !wantsEverything(message)) {
+      const missing = result.notInData.length ? `The listings don't cover: ${result.notInData.join(", ")}. ` : "";
+      reply = { ...keep, text: `${missing}Tell me a city, budget, size or view and I'll search.` };
+    } else if (result.intent === "search") {
       const found = search(result.filters, result.showCount);
       const homes = found.matches.map((m) => m.listing);
       const unknown = uncovered(result.notInData, result.filters);
