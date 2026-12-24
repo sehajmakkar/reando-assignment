@@ -13,16 +13,21 @@ async function transcribe(audio: Blob) {
   return (data.transcript as string).trim();
 }
 
+/** "edit" puts the words in the input box. "send" asks the question straight away. */
+export type Finish = "edit" | "send";
+
 /**
- * Tap to start, tap to stop. While recording, the audio so far is transcribed
+ * Tap to start, then finish by editing or sending. While recording, the audio so far is transcribed
  * about once a second for the live preview. The full recording gives the final text.
  */
-export function useVoiceInput(onFinal: (text: string) => void) {
+export function useVoiceInput(onFinal: (text: string, finish: Finish) => void) {
   const [state, setState] = useState<"idle" | "listening" | "finishing">("idle");
   const [preview, setPreview] = useState("");
   const [error, setError] = useState("");
   const recorder = useRef<MediaRecorder | null>(null);
   const starting = useRef(false);
+  /** Reaching the time limit counts as "edit", so nothing is sent without a tap. */
+  const finish = useRef<Finish>("edit");
 
   useEffect(
     () => () => {
@@ -38,6 +43,7 @@ export function useVoiceInput(onFinal: (text: string) => void) {
   async function start() {
     if (starting.current || state !== "idle") return;
     starting.current = true;
+    finish.current = "edit";
     setError("");
     setPreview("");
     try {
@@ -72,7 +78,7 @@ export function useVoiceInput(onFinal: (text: string) => void) {
           const text = await transcribe(soFar());
           if (text) {
             setPreview(text);
-            onFinal(text);
+            onFinal(text, finish.current);
           } else setError("I didn't catch that. Try again or type.");
         } catch (e) {
           setError(e instanceof Error && e.message ? e.message : "Your speech could not be transcribed. Try again or type.");
@@ -96,8 +102,10 @@ export function useVoiceInput(onFinal: (text: string) => void) {
     }
   }
 
-  function stop() {
-    if (recorder.current?.state === "recording") recorder.current.stop();
+  function stop(how: Finish) {
+    if (recorder.current?.state !== "recording") return;
+    finish.current = how;
+    recorder.current.stop();
   }
 
   return { state, preview, error, start, stop };

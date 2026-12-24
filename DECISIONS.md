@@ -13,12 +13,15 @@ Status is **Accepted**, **Proposed** (awaiting Sehaj's approval), **Open** or **
 | D-007 | Sarvam for speech to text | Accepted |
 | D-008 | Cartesia for text to speech | Accepted |
 | D-009 | Push-to-talk rather than a live voice call | Accepted |
-| D-010 | Demo from the laptop | Accepted |
+| D-010 | Demo from the laptop | Superseded by D-017 |
 | D-011 | Structured retrieval plus tag ranking, not vector RAG | Accepted |
 | D-012 | Drawn illustrations instead of photos | Accepted |
 | D-013 | The browser holds the conversation state | Accepted |
 | D-014 | Live speech preview by re-sending audio, not a socket | Accepted |
 | D-015 | Hindi-native Cartesia voice, only for spoken questions | Accepted |
+| D-016 | Production search: hybrid retrieval with exact filters first | Proposed |
+| D-017 | Deploy to Vercel | Accepted |
+| D-018 | Two ways to finish speaking: edit first, or send now | Accepted |
 
 ## D-001: Scope
 **Decision:** Build the buyer's side: plain-language search, follow-up refinements, comparison tables, and questions about the homes shown.
@@ -111,3 +114,18 @@ Status is **Accepted**, **Proposed** (awaiting Sehaj's approval), **Open** or **
 **Decision:** Cartesia's "Riva" voice. Replies are read aloud only when the question was spoken, with a checkbox to turn it off.
 **Why:** No voice in Cartesia's list was tagged Indian English, and a Hindi-native voice suits Indian place names. Someone typing usually does not expect sound.
 **Trade-off:** Tables are not read out, only the short summary.
+
+## D-016: Production search is hybrid, with exact filters first
+**Decision:** Filter on facts, then combine keyword and semantic search, then re-rank. See ARCHITECTURE.md.
+**Why:** Buyers mix hard limits, exact names and vague wishes in one sentence. No single method handles all three.
+**Trade-off:** More to run and tune, which is only worthwhile with thousands of listings.
+
+## D-017: Deploy to Vercel
+**Decision:** Host at https://reando-assignment.vercel.app. Sehaj adds the keys in Vercel's settings.
+**Why:** Gives a link to share, and is the simplest host for Next.js.
+**Trade-off:** The link is public, so every visitor shares the same free API limits. There is no per-visitor limit yet.
+
+## D-018: Two ways to finish speaking
+**Decision:** While listening, "Stop and edit" puts the words in the input box and "Send now" asks straight away. Replies are read aloud for both, because the question was spoken. Typed questions stay silent.
+**Why:** Requested by Sehaj. Editing lets a buyer fix a misheard name before using an AI request; sending is faster when the preview looks right.
+**Detail:** Reaching the 25-second limit counts as "edit", so nothing is sent without a tap.

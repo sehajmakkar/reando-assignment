@@ -22,7 +22,15 @@ export function Chat() {
   const log = useRef<HTMLDivElement>(null);
   const player = useRef<HTMLAudioElement | null>(null);
   const soundOn = useRef(true);
-  const voice = useVoiceInput((text) => send(text, true));
+  const field = useRef<HTMLInputElement>(null);
+  /** True while the input box holds words that were spoken, so the reply is still read aloud. */
+  const draftSpoken = useRef(false);
+  const voice = useVoiceInput((text, finish) => {
+    if (finish === "send") return send(text, true);
+    draftSpoken.current = true;
+    setInput((typed) => [typed.trim(), text].filter(Boolean).join(" ").slice(0, 500));
+    field.current?.focus();
+  });
   const listening = voice.state !== "idle";
 
   useEffect(() => {
@@ -75,7 +83,10 @@ export function Chat() {
       history: messages.filter((m) => !m.failed).slice(-4).map(({ role, text }) => ({ role, text })),
     };
     setMessages((m) => [...m, { role: "user", text: message }]);
-    if (!spoken) setInput("");
+    if (message === input.trim()) {
+      setInput("");
+      draftSpoken.current = false;
+    }
     hush();
     setBusy(true);
     try {
@@ -92,6 +103,7 @@ export function Chat() {
       const text = error instanceof Error && error.message ? error.message : "The connection failed. Send it again.";
       setMessages((m) => [...m, { role: "assistant", text, failed: true }]);
       setInput(message);
+      draftSpoken.current = spoken;
     } finally {
       setBusy(false);
     }
@@ -137,7 +149,8 @@ export function Chat() {
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          if (!listening) send(input);
+          if (listening) voice.stop("send");
+          else send(input, draftSpoken.current);
         }}
         className="flex flex-wrap gap-2 border-t border-line p-3"
       >
@@ -146,24 +159,28 @@ export function Chat() {
           type="button"
           disabled={busy || voice.state === "finishing"}
           onClick={() => {
-            if (listening) return voice.stop();
+            if (listening) return voice.stop("edit");
             hush();
             voice.start();
           }}
           className={`rounded-md border px-4 font-medium disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-accent ${listening ? "border-danger bg-danger text-white" : "border-line text-accent hover:border-accent"}`}
         >
-          {listening ? "Stop" : "Speak"}
+          {listening ? "Stop and edit" : "Speak"}
         </button>
         <input
+          ref={field}
           value={input}
-          onChange={(e) => setInput(e.target.value)}
+          onChange={(e) => {
+            setInput(e.target.value);
+            if (!e.target.value.trim()) draftSpoken.current = false;
+          }}
           maxLength={500}
           aria-label="Your question"
           placeholder="2 BHK in Powai under 3 crore"
           className="min-w-0 flex-1 rounded-md border border-line px-4 py-2.5 placeholder:text-muted focus-visible:outline-2 focus-visible:outline-accent"
         />
-        <button disabled={busy || listening || !input.trim()} className="rounded-md bg-accent px-5 font-medium text-white disabled:opacity-50">
-          Send
+        <button disabled={busy || voice.state === "finishing" || (!listening && !input.trim())} className="rounded-md bg-accent px-5 font-medium text-white disabled:opacity-50">
+          {listening ? "Send now" : "Send"}
         </button>
         <label className="flex w-full items-center gap-2 px-1 text-sm text-muted">
           <input

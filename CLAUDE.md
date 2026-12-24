@@ -11,6 +11,7 @@ An AI property companion for real estate marketplaces such as MagicBricks, built
 | `PLAN.md` | Phases, tasks, what is done | A task starts, finishes or changes |
 | `DECISIONS.md` | Each choice, why, and what was rejected | Any technology, design or scope choice is made |
 | `CHALLENGES.md` | Problems hit and how they were handled | Something blocks, breaks or surprises us |
+| `ARCHITECTURE.md` | How it works now and the production design | The design changes |
 
 Update these in the same change as the code. Never delete a decision: mark it `Superseded by D-xxx`.
 
