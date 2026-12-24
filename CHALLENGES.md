@@ -5,7 +5,7 @@
 ### C-001: MagicBricks could not be opened (24 Dec 2026)
 **What happened:** Opening MagicBricks through Claude in Chrome returned "Claude cannot access this site", with an instruction not to browse it another way. No listings or images were collected.
 **Cause:** A restriction on the assistant's browser tools. We never reached the site, so this says nothing about MagicBricks' own bot protection.
-**Response:** Did not work around it with a script or another browser. The data source is now an open decision (D-003).
+**Response:** Did not work around it with a script or another browser. The data source became a decision of its own (D-003).
 **Status:** Resolved. Using labelled sample listings.
 
 ### C-002: Groq limits are low (24 Dec 2026)
@@ -53,9 +53,9 @@
 **Limit:** If the model drops only a floor or age limit but keeps other filters, code does not notice. The reply always repeats the filters it used, so the buyer can see what was applied.
 **Status:** Reduced, not eliminated. A paid Groq tier would keep traffic on the main model.
 
-## Expected
+## Anticipated in the design
 
-| Challenge | Planned handling |
+| Challenge | How it is handled |
 |---|---|
 | "Large bathrooms" is vague, and listings often give only a bathroom count | Use bathroom size where present; otherwise use the count and say so |
 | "400 sq ft" rarely matches exactly | Treat a single number as roughly plus or minus 15%, and say so |

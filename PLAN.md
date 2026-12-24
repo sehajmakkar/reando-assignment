@@ -1,7 +1,7 @@
 # Plan
 
 **Goal:** a working demo by 4:20 pm on 24 Dec 2026.
-**Status:** Phase 3 complete, tested by Sehaj with a real microphone. Next: Phase 4 and deployment.
+**Status:** Phases 0 to 3 complete and deployed to https://reando-assignment.vercel.app. Next: the work under "After the demo".
 
 ## How it works
 ```
@@ -69,4 +69,4 @@ Drop in this order: spoken replies, mic input, visual polish. Never drop search 
 6. The first question again, spoken in Hindi or Hinglish
 
 ## After the demo
-Marketplace feed, real database, site-visit booking, handover to Reando's broker agent, live voice.
+See the suggested order in ARCHITECTURE.md: listings feed and database, hybrid retrieval, embeddable widget, handover to Reando's broker agent, realtime voice.

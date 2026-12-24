@@ -8,6 +8,7 @@ An AI property companion for real estate marketplaces such as MagicBricks, built
 ## Project files
 | File | Purpose | Update it when |
 |---|---|---|
+| `README.md` | Overview for reviewers | The design, limits or test results change |
 | `PLAN.md` | Phases, tasks, what is done | A task starts, finishes or changes |
 | `DECISIONS.md` | Each choice, why, and what was rejected | Any technology, design or scope choice is made |
 | `CHALLENGES.md` | Problems hit and how they were handled | Something blocks, breaks or surprises us |
@@ -20,7 +21,7 @@ Update these in the same change as the code. Never delete a decision: mark it `S
 - LLM: Groq, `openai/gpt-oss-120b`, falling back to `openai/gpt-oss-20b`
 - Speech to text: Sarvam `saaras:v4`
 - Text to speech: Cartesia `sonic-3.6`
-- Data: `data/listings.json`, images in `public/listings/`
+- Data: `data/listings.json`. Listing images are drawn by `components/PropertyArt.tsx`
 
 ## Rules
 1. **The model interprets, the code decides.** The LLM turns a message into filters. Our code searches, sorts and builds cards and tables from the data.
