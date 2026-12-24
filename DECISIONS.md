@@ -17,6 +17,8 @@ Status is **Accepted**, **Proposed** (awaiting Sehaj's approval), **Open** or **
 | D-011 | Structured retrieval plus tag ranking, not vector RAG | Accepted |
 | D-012 | Drawn illustrations instead of photos | Accepted |
 | D-013 | The browser holds the conversation state | Accepted |
+| D-014 | Live speech preview by re-sending audio, not a socket | Accepted |
+| D-015 | Hindi-native Cartesia voice, only for spoken questions | Accepted |
 
 ## D-001: Scope
 **Decision:** Build the buyer's side: plain-language search, follow-up refinements, comparison tables, and questions about the homes shown.
@@ -97,3 +99,15 @@ Status is **Accepted**, **Proposed** (awaiting Sehaj's approval), **Open** or **
 **Why:** Follow-ups such as "only under 2 crore" work without a database or login.
 **Rejected:** Server sessions (need storage). Sending the full chat history (uses up the token limit).
 **Trade-off:** Refreshing the page clears the conversation.
+
+## D-014: Live speech preview by re-sending audio, not a socket
+**Decision:** While someone speaks, the browser sends the audio so far to `/api/transcribe` about once a second and shows the result. On stop, the whole recording is transcribed once more and that text goes to the LLM.
+**Why:** Sarvam's realtime WebSocket needs the API key in the browser, which breaks our rule that keys stay on the server. The alternative, a separate relay server, did not fit the deadline.
+**Rejected:** Direct browser socket (exposes the key). Chrome's built-in recognition for the preview (a second engine whose text could differ from the final).
+**Trade-off:** Text arrives in steps of about a second, not word by word, and the same audio is transcribed several times, which costs more Sarvam credit.
+**Later:** A relay server using Sarvam's realtime endpoint.
+
+## D-015: Hindi-native voice, only for spoken questions
+**Decision:** Cartesia's "Riva" voice. Replies are read aloud only when the question was spoken, with a checkbox to turn it off.
+**Why:** No voice in Cartesia's list was tagged Indian English, and a Hindi-native voice suits Indian place names. Someone typing usually does not expect sound.
+**Trade-off:** Tables are not read out, only the short summary.

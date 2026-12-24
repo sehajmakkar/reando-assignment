@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { ChatContext, ChatReply } from "@/lib/chat";
 import { formatBedrooms, formatPrice, viewLabel } from "@/lib/listings";
 import type { Match } from "@/lib/search";
+import { useVoiceInput } from "./useVoiceInput";
 
 type Message = { role: "user" | "assistant"; text: string; reply?: ChatReply; failed?: boolean };
 
@@ -17,7 +18,12 @@ export function Chat() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
+  const [sound, setSound] = useState(true);
   const log = useRef<HTMLDivElement>(null);
+  const player = useRef<HTMLAudioElement | null>(null);
+  const soundOn = useRef(true);
+  const voice = useVoiceInput((text) => send(text, true));
+  const listening = voice.state !== "idle";
 
   useEffect(() => {
     // Put the latest question at the top so the answer is read from its start.
@@ -27,7 +33,38 @@ export function Chat() {
     if (box && latest) box.scrollTop += latest.getBoundingClientRect().top - box.getBoundingClientRect().top - 20;
   }, [messages, busy]);
 
-  async function send(raw: string) {
+  useEffect(() => {
+    if (listening && log.current) log.current.scrollTop = log.current.scrollHeight;
+  }, [listening, voice.preview]);
+
+  useEffect(() => () => player.current?.pause(), []);
+
+  function hush() {
+    player.current?.pause();
+    player.current = null;
+  }
+
+  /** Replies to spoken questions are read aloud. The text is already on screen if this fails. */
+  async function speak(text: string) {
+    try {
+      const res = await fetch("/api/speak", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text }),
+      });
+      if (!res.ok || !soundOn.current) return;
+      hush();
+      const url = URL.createObjectURL(await res.blob());
+      const audio = new Audio(url);
+      audio.onended = audio.onpause = () => URL.revokeObjectURL(url);
+      player.current = audio;
+      await audio.play();
+    } catch (error) {
+      console.warn("Could not read the reply aloud", error);
+    }
+  }
+
+  async function send(raw: string, spoken = false) {
     const message = raw.trim();
     if (!message || busy) return;
     const previous = messages.findLast((m) => m.reply)?.reply;
@@ -38,7 +75,8 @@ export function Chat() {
       history: messages.filter((m) => !m.failed).slice(-4).map(({ role, text }) => ({ role, text })),
     };
     setMessages((m) => [...m, { role: "user", text: message }]);
-    setInput("");
+    if (!spoken) setInput("");
+    hush();
     setBusy(true);
     try {
       const res = await fetch("/api/chat", {
@@ -49,6 +87,7 @@ export function Chat() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
       setMessages((m) => [...m, { role: "assistant", text: data.text, reply: data }]);
+      if (spoken && soundOn.current) speak(data.text);
     } catch (error) {
       const text = error instanceof Error && error.message ? error.message : "The connection failed. Send it again.";
       setMessages((m) => [...m, { role: "assistant", text, failed: true }]);
@@ -68,7 +107,7 @@ export function Chat() {
             <ul className="mt-5 space-y-2">
               {EXAMPLES.map((e) => (
                 <li key={e}>
-                  <button onClick={() => send(e)} className="w-full rounded-md border border-line px-4 py-3 text-left hover:border-accent focus-visible:outline-2 focus-visible:outline-accent">
+                  <button disabled={busy || listening} onClick={() => send(e)} className="w-full rounded-md border border-line px-4 py-3 text-left hover:border-accent focus-visible:outline-2 focus-visible:outline-accent">
                     {e}
                   </button>
                 </li>
@@ -87,15 +126,34 @@ export function Chat() {
             </div>
           ),
         )}
+        {listening && (
+          <div className="ml-auto w-fit max-w-[85%] rounded-lg border border-dashed border-accent px-4 py-2.5">
+            <p className="text-sm text-accent">{voice.state === "listening" ? "Listening" : "Finishing"}</p>
+            <p>{voice.preview || "Your words will appear here."}</p>
+          </div>
+        )}
         {busy && <p className="text-muted">Looking through the listings…</p>}
       </div>
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          send(input);
+          if (!listening) send(input);
         }}
-        className="flex gap-2 border-t border-line p-3"
+        className="flex flex-wrap gap-2 border-t border-line p-3"
       >
+        {voice.error && <p role="alert" className="w-full px-1 text-sm text-danger">{voice.error}</p>}
+        <button
+          type="button"
+          disabled={busy || voice.state === "finishing"}
+          onClick={() => {
+            if (listening) return voice.stop();
+            hush();
+            voice.start();
+          }}
+          className={`rounded-md border px-4 font-medium disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-accent ${listening ? "border-danger bg-danger text-white" : "border-line text-accent hover:border-accent"}`}
+        >
+          {listening ? "Stop" : "Speak"}
+        </button>
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
@@ -104,9 +162,22 @@ export function Chat() {
           placeholder="2 BHK in Powai under 3 crore"
           className="min-w-0 flex-1 rounded-md border border-line px-4 py-2.5 placeholder:text-muted focus-visible:outline-2 focus-visible:outline-accent"
         />
-        <button disabled={busy || !input.trim()} className="rounded-md bg-accent px-5 font-medium text-white disabled:opacity-50">
+        <button disabled={busy || listening || !input.trim()} className="rounded-md bg-accent px-5 font-medium text-white disabled:opacity-50">
           Send
         </button>
+        <label className="flex w-full items-center gap-2 px-1 text-sm text-muted">
+          <input
+            type="checkbox"
+            checked={sound}
+            onChange={(e) => {
+              setSound(e.target.checked);
+              soundOn.current = e.target.checked;
+              if (!e.target.checked) hush();
+            }}
+            className="accent-accent"
+          />
+          Read replies to spoken questions aloud
+        </label>
       </form>
     </section>
   );

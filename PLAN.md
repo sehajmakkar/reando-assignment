@@ -1,7 +1,7 @@
 # Plan
 
 **Goal:** a working demo by 4:20 pm on 24 Dec 2026.
-**Status:** Phase 2 complete. Next: Phase 3.
+**Status:** Phase 3 complete, tested by Sehaj with a real microphone. Next: Phase 4 and deployment.
 
 ## How it works
 ```
@@ -45,9 +45,10 @@ Speaker <- /api/speak (Cartesia) <- short summary
 **Done when:** test questions 1 to 5 pass. **This is the minimum demo.**
 
 ## Phase 3: Voice (about 5 min)
-- [ ] Mic button and `/api/transcribe`
-- [ ] `/api/speak` with a mute button
-- [ ] Typing still works if either service fails
+- [x] Mic button and `/api/transcribe`
+- [x] Live preview of the words while speaking (D-014)
+- [x] `/api/speak` with a checkbox to turn it off
+- [x] Typing still works if either service fails
 
 **Done when:** a spoken question gives the right homes and a spoken reply.
 
