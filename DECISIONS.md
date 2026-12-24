@@ -1,0 +1,79 @@
+# Decisions
+
+Status is **Accepted**, **Proposed** (awaiting Sehaj's approval), **Open** or **Superseded**.
+
+| ID | Decision | Status |
+|---|---|---|
+| D-001 | Scope: buyer-side companion with search, comparison and questions | Accepted |
+| D-002 | One Next.js app with a JSON file, no database | Accepted |
+| D-003 | Labelled sample listings | Accepted |
+| D-004 | Groq as LLM provider | Accepted |
+| D-005 | One structured LLM call per message | Accepted |
+| D-006 | Code, not the LLM, produces property facts | Accepted |
+| D-007 | Sarvam for speech to text | Accepted |
+| D-008 | Cartesia for text to speech | Accepted |
+| D-009 | Push-to-talk rather than a live voice call | Accepted |
+| D-010 | Demo from the laptop | Accepted |
+
+## D-001: Scope
+**Decision:** Build the buyer's side: plain-language search, follow-up refinements, comparison tables, and questions about the homes shown.
+**Why:** This is what the assignment asks for, and it complements Reando's broker-side agent.
+**Not doing now:** Login, payments, a broker dashboard, WhatsApp. None helps show the core idea in the time available.
+
+## D-002: One Next.js app with a JSON file
+**Why:** UI and API routes share one project and one command. 20 to 30 listings filter instantly in memory.
+**Rejected:** A separate Python backend (two services to run), Postgres (setup time, no benefit at this size), a vector database (price, area and bedrooms need exact filters, not similarity).
+**Trade-off:** Thousands of listings would need a real database. Search sits behind one function so it can be replaced.
+
+## D-003: Labelled sample listings
+**Decision:** Option A below, approved by Sehaj on 24 Dec 2026. The app says on screen that the data is sample data.
+**Wanted:** 20 to 30 real MagicBricks listings with images.
+**Problem:** The assistant's browser tools are not permitted to open MagicBricks (C-001).
+
+| Option | For | Against |
+|---|---|---|
+| A. Sample listings, labelled as sample | Ready in minutes, covers every demo question | Not real inventory |
+| B. Sehaj supplies a few real listings, sample data fills the rest | Some real inventory | Takes Sehaj's time before the demo |
+| C. Try a different marketplace | Real inventory | May also be blocked; terms and image rights need checking |
+
+**Why A:** It is the only option that fits the deadline. B can still be added. All options use the same format, so the data can be replaced without code changes.
+**In production:** A listings feed or API agreed with the marketplace.
+
+## D-004: Groq as LLM provider
+**Decision:** `openai/gpt-oss-120b`, falling back to `openai/gpt-oss-20b` if rate limited.
+**Why:** Sehaj has a key, there is a free tier, and Groq lists about 500 tokens per second. Both models support strict JSON output.
+**Rejected:** Claude Sonnet (first suggestion; needs paid credit). Llama 3.3 70B on Groq (listed as Enterprise only).
+**Trade-off:** Tight limits. See D-005.
+
+## D-005: One structured LLM call per message
+**Decision:** Each message makes one call that returns strict JSON: intent, filters, which homes are meant, and an answer if it is a question.
+**Why:** Groq's published table shows 10 requests a minute, 100 a day and 8K tokens a minute for each of these models. A tool-calling loop needs at least two calls per message, halving what we can do.
+**Rejected:** A tool-calling loop (more flexible, more requests). Sending every listing each time (uses up the token limit). We send only the homes currently on screen.
+**Trade-off:** Strict JSON on Groq cannot stream, so the reply arrives all at once.
+**Confirmed:** A live call on 24 Dec returned limits of 100 requests a day and 8,000 tokens a minute.
+
+## D-006: Code produces property facts
+**Decision:** Cards, tables and result summaries are built from the listing data. The LLM writes text only for open questions, using the homes on screen.
+**Why:** A wrong price or area is the most damaging mistake a property assistant can make.
+**Trade-off:** Search summaries sound a little more uniform.
+
+## D-007: Sarvam for speech to text
+**Decision:** `saaras:v4`, `transcribe` mode, automatic language detection.
+**Why:** Built for Indian English and 22 Indian languages. It accepts `keyterms`, so we can bias it toward names like Bandra, Worli and BHK. It also accepts the WebM audio that Chrome records.
+**Rejected:** Chrome's built-in recognition (free, but browser dependent). Groq Whisper (one less key, but no Indian-language focus).
+**Trade-off:** 30 seconds of audio at most per request, so recording stops at 25.
+
+## D-008: Cartesia for text to speech
+**Decision:** `sonic-3.6`, returned as MP3 from a server route.
+**Why:** Its docs describe better pronunciation of Indian names and places, and Hinglish support.
+**Rejected:** Sarvam text to speech (one vendor for both, but Sehaj chose Cartesia). Browser speech (robotic).
+**Trade-off:** One more key and network call. We speak only a short summary, never the table.
+
+## D-009: Push-to-talk
+**Decision:** Tap the mic, speak, see the transcript in chat, hear a short reply.
+**Why:** Simple and dependable, and voice reuses the text chat.
+**Rejected:** A live interruptible call. It needs streaming audio and turn detection, too much for this deadline.
+
+## D-010: Demo from the laptop
+**Why:** No deployment problems just before the call, and microphone access works on localhost.
+**Later:** Deploy to Vercel with the keys as environment variables.
