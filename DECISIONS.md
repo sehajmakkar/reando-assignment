@@ -16,6 +16,7 @@ Status is **Accepted**, **Proposed** (awaiting Sehaj's approval), **Open** or **
 | D-010 | Demo from the laptop | Accepted |
 | D-011 | Structured retrieval plus tag ranking, not vector RAG | Accepted |
 | D-012 | Drawn illustrations instead of photos | Accepted |
+| D-013 | The browser holds the conversation state | Accepted |
 
 ## D-001: Scope
 **Decision:** Build the buyer's side: plain-language search, follow-up refinements, comparison tables, and questions about the homes shown.
@@ -90,3 +91,9 @@ Status is **Accepted**, **Proposed** (awaiting Sehaj's approval), **Open** or **
 ## D-012: Drawn illustrations instead of photos
 **Why:** The listings are samples. Real photos would suggest they are real homes, and would need usage rights.
 **Trade-off:** Less realistic. Real photos can be added with real listings.
+
+## D-013: The browser holds the conversation state
+**Decision:** Each message carries the current filters, the homes on screen and the last four messages. The server stores nothing.
+**Why:** Follow-ups such as "only under 2 crore" work without a database or login.
+**Rejected:** Server sessions (need storage). Sending the full chat history (uses up the token limit).
+**Trade-off:** Refreshing the page clears the conversation.

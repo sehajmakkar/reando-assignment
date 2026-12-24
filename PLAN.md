@@ -1,7 +1,7 @@
 # Plan
 
 **Goal:** a working demo by 4:20 pm on 24 Dec 2026.
-**Status:** Phase 1 complete. Next: Phase 2.
+**Status:** Phase 2 complete. Next: Phase 3.
 
 ## How it works
 ```
@@ -35,12 +35,12 @@ Speaker <- /api/speak (Cartesia) <- short summary
 **Done when:** the page shows every listing on localhost.
 
 ## Phase 2: Text companion (about 7 min)
-- [ ] Chat panel beside the listings
-- [ ] `/api/chat` with Groq and strict JSON
-- [ ] Search, with closest matches when nothing fits exactly
-- [ ] Comparison table
-- [ ] Follow-ups such as "only under 2 crore"
-- [ ] Rate-limit fallback and clear error messages
+- [x] Chat panel beside the listings
+- [x] `/api/chat` with Groq and strict JSON
+- [x] Search, with closest matches when nothing fits exactly
+- [x] Comparison table
+- [x] Follow-ups such as "only under 2 crore"
+- [x] Rate-limit fallback and clear error messages
 
 **Done when:** test questions 1 to 5 pass. **This is the minimum demo.**
 

@@ -12,12 +12,25 @@
 **What happened:** Groq's published table shows 10 requests a minute, 100 a day and 8K tokens a minute per model.
 **Risk:** A demo could hit the limit partway through.
 **Response:** One call per message, only on-screen homes sent, a second model as fallback, and a clear "please wait" message (D-005).
-**Status:** Designed for, not yet tested.
+**Measured:** One message uses about 1,850 tokens, so each model handles about 4 a minute. In testing the first model hit its limit and the second answered without the user noticing.
+**Status:** Handled for a demo. Leave a few seconds between questions.
 
 ### C-003: Sarvam rejected the API key (24 Dec 2026)
 **What happened:** The first live test returned 403 `invalid_api_key_error`. Groq and Cartesia both returned 200.
 **Response:** Voice input waits for a working key. Text chat does not depend on it.
 **Status:** Resolved. A corrected key transcribed a test clip successfully.
+
+### C-004: Strict JSON was still rejected once (24 Dec 2026)
+**What happened:** GPT-OSS 120B returned `null` for `sort`, a field that did not allow it. Groq answered 400 and the backup model took over.
+**Cause:** `sort` was the only "not specified" field without a null option.
+**Response:** `sort` now accepts null.
+**Status:** Resolved. Not seen again in the next three questions.
+
+### C-005: The assistant contradicted itself (24 Dec 2026)
+**What happened:** After filtering by sea view it added "The listings don't cover: sea view".
+**Cause:** The model listed a request as uncovered although it had already set the filter.
+**Response:** Tightened the prompt, and code now removes anything the filters already handle.
+**Status:** Resolved.
 
 ## Expected
 
