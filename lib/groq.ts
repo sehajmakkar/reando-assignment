@@ -8,6 +8,7 @@ export type Interpretation = {
   intent: "search" | "compare" | "question" | "other";
   filters: Filters;
   homes: number[];
+  showCount: number | null;
   compareResults: boolean;
   answer: string;
   notInData: string[];
@@ -46,6 +47,7 @@ const schema = object({
     sort: { type: ["string", "null"], enum: ["price_low", "price_high", "area_high", null] },
   }),
   homes: { type: "array", items: { type: "integer" } },
+  showCount: int,
   compareResults: { type: "boolean" },
   answer: { type: "string" },
   notInData: { type: "array", items: { type: "string" } },
@@ -71,6 +73,7 @@ filters
 - notInData: only requests that NO filter, amenity or preference can express, such as vastu or pet rules. Usually [].
 
 homes: numbers of the on-screen homes the user means, [] if none. "The first two" is [1, 2]. "These" means LAST COMPARED if there are any, otherwise all of them.
+showCount: how many results the user wants to see. "Show all" or "show more" is intent search with the CURRENT FILTERS unchanged and showCount 12. "Show me 6" is 6. Otherwise null.
 compareResults: true when one message asks to both find and compare.
 
 answer

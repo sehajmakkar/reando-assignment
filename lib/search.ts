@@ -27,7 +27,9 @@ export type Filters = {
 export type Match = { listing: Listing; misses: string[] };
 export type SearchResult = { matches: Match[]; total: number; exact: boolean; text: string };
 
-const MAX_SHOWN = 4;
+const DEFAULT_SHOWN = 4;
+/** Homes on screen are sent to the model, so this also protects the token limit. */
+export const MAX_SHOWN = 12;
 /** A single figure such as "400 sq ft" is read as roughly this much either way. */
 const AREA_TOLERANCE = 0.15;
 
@@ -97,7 +99,8 @@ export function uncovered(items: string[], f: Filters) {
   return items.filter((item) => !item.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2).every((w) => handled.includes(w)));
 }
 
-export function search(f: Filters): SearchResult {
+export function search(f: Filters, showCount: number | null = null): SearchResult {
+  const limit = Math.min(Math.max(showCount ?? DEFAULT_SHOWN, 1), MAX_SHOWN);
   if (f.city && !knownCity(f.city)) {
     return { matches: [], total: 0, exact: false, text: `I have no homes in ${f.city}. I can search ${CITIES.join(", ")}.` };
   }
@@ -125,9 +128,9 @@ export function search(f: Filters): SearchResult {
   const strip = ({ listing, misses }: Match) => ({ listing, misses });
 
   if (exact.length) {
-    const shown = exact.slice(0, MAX_SHOWN);
+    const shown = exact.slice(0, limit);
     let text = `I found ${plural(exact.length, "home")}${wanted ? `: ${wanted}` : ""}.`;
-    if (exact.length > shown.length) text += ` Here are the first ${shown.length}.`;
+    if (exact.length > shown.length) text += ` Here are the first ${shown.length}.${limit < MAX_SHOWN ? " Ask me to show all to see more." : ""}`;
     if (f.largeBathrooms) {
       const biggest = Math.max(...exact.map((s) => s.listing.largestBathroomSqft ?? 0));
       text += biggest ? ` Largest bathrooms first; the biggest is ${sqft(biggest)}.` : " Bathroom sizes are not listed.";

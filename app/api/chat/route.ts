@@ -1,10 +1,13 @@
 import type { ChatReply, ChatRequest } from "@/lib/chat";
 import { BusyError, interpret } from "@/lib/groq";
 import { formatBedrooms, formatPrice, listings, viewLabel, type Listing } from "@/lib/listings";
-import { compare, search, uncovered } from "@/lib/search";
+import { compare, MAX_SHOWN, search, uncovered } from "@/lib/search";
+
+/** More columns than this do not fit in the chat. */
+const MAX_COMPARED = 4;
 
 const byIds = (ids: unknown): Listing[] =>
-  Array.isArray(ids) ? ids.slice(0, 4).flatMap((id) => listings.find((l) => l.id === id) ?? []) : [];
+  Array.isArray(ids) ? ids.slice(0, MAX_SHOWN).flatMap((id) => listings.find((l) => l.id === id) ?? []) : [];
 
 const factLine = (l: Listing, i: number) =>
   `${i + 1}. ${l.title}, ${l.locality}, ${l.city} | ${formatPrice(l.price)} | ${formatBedrooms(l.bedrooms)} | ` +
@@ -40,7 +43,7 @@ export async function POST(request: Request) {
     let reply: ChatReply;
 
     if (result.intent === "search") {
-      const found = search(result.filters);
+      const found = search(result.filters, result.showCount);
       const homes = found.matches.map((m) => m.listing);
       const unknown = uncovered(result.notInData, result.filters);
       const missing = unknown.length ? ` The listings don't cover: ${unknown.join(", ")}.` : "";
@@ -48,14 +51,14 @@ export async function POST(request: Request) {
       reply = {
         text: found.text + missing,
         matches: found.matches,
-        comparison: showTable ? { homes, rows: compare(homes) } : undefined,
+        comparison: showTable ? { homes: homes.slice(0, MAX_COMPARED), rows: compare(homes.slice(0, MAX_COMPARED)) } : undefined,
         shownIds: homes.map((l) => l.id),
-        comparedIds: showTable ? homes.map((l) => l.id) : [],
+        comparedIds: showTable ? homes.slice(0, MAX_COMPARED).map((l) => l.id) : [],
         filters: result.filters,
       };
     } else if (result.intent === "compare") {
       const picked = [...new Set(result.homes)].flatMap((n) => shown[n - 1] ?? []);
-      const homes = picked.length ? picked : shown;
+      const homes = (picked.length ? picked : shown).slice(0, MAX_COMPARED);
       reply =
         homes.length < 2
           ? { ...keep, text: "I need at least two homes to compare. Search first, then say which ones." }
